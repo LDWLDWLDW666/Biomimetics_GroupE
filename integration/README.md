@@ -1,20 +1,21 @@
 # E 組整合程式架構
 
-這份文件說明 E 組整合程式目前的初步骨架，方便組員檢視預計的模組分工。此階段只建立目錄與模組占位，尚未實作策略、資料轉換、評估或實驗執行流程。
+這份文件說明 E 組整合程式目前的架構與第一階段 A→E 資料生成流程。第一階段可呼叫 A 組產生四種情境並分開保存 measured 與 truth；策略、評估和實驗分析仍未實作。
 
 ## 目錄結構
 
 | 路徑 | 預定用途 | 目前狀態 |
 | --- | --- | --- |
-| `integration/adapters.py` | 預留 A、B、C、D 模組的資料格式轉換 | 空殼，尚未定義介面 |
+| `integration/adapters.py` | A 組 measured 資料邊界驗證 | `adapt_a_measured` 複製原欄位並驗證 `valid_L`、`valid_R` 為 0/1；不接收 truth、不推算新欄位 |
 | `integration/strategies.py` | 預留 A（固定焦距）、B（立即對焦）、C（穩定度＋遲滯）策略 | 空殼，尚未實作控制流程 |
 | `evaluation/metrics.py` | 預留五項評估指標 | 僅列出規劃項目，尚未計算 |
 | `evaluation/summary.py` | 預留實驗結果彙整 | 空殼 |
 | `config/settings.py` | 預留實驗參數與隨機種子設定 | 空殼，尚未指定參數值 |
 | `demo/visualization.py` | 預留模糊影像與對焦曲線展示 | 空殼 |
-| `main.py` | 整體實驗執行入口 | 可執行，但目前不會執行實驗 |
+| `main.py` | A→E 四情境資料生成入口 | 可產生並保存四種情境的 measured/truth CSV；尚不執行策略或評估 |
 | `tests/test_skeleton.py` | 檢查骨架路徑與模組匯入 | 基本結構檢查 |
-| `data/scenarios/` | 預留情境資料 | 目前沒有新增情境資料 |
+| `data/scenarios/measured/` | A 組量測資料，供未來策略／控制模組使用 | 執行入口後產生 CSV |
+| `data/scenarios/truth/` | A 組真值資料，供 evaluation 使用 | 執行入口後產生 CSV；不傳入 adapter 或策略 |
 | `data/results/timeseries/` | 預留時間序列結果 | 目前沒有實驗結果 |
 | `data/results/summary/` | 預留彙整結果 | 目前沒有實驗結果 |
 | `data/results/plots/` | 預留圖表 | 目前沒有實驗結果 |
@@ -29,7 +30,7 @@
 
 ## 資料隔離原則
 
-Ground truth 僅供 evaluation 使用，不得傳入策略控制流程。策略可使用的輸入資料格式與 adapter 介面仍待確認；目前尚未建立相關函式介面。
+Ground truth 僅寫入 `data/scenarios/truth/` 供 evaluation 使用，不會傳給 `adapt_a_measured` 或策略控制流程。`adapt_a_measured(measured)` 保留 A 組原始欄位並驗證左右眼有效旗標；不平均左右眼角度、不建立 x/y、也不填入尚未計算的下游欄位。A 組 `eye_event` 不用來推導控制流程中的 blink 狀態。
 
 ## 實驗規模規劃
 
@@ -37,16 +38,18 @@ Ground truth 僅供 evaluation 使用，不得傳入策略控制流程。策略�
 
 ## 執行與檢查
 
-目前入口可用 Python 執行：
+在專案根目錄執行以下命令會產生四種情境，預設 seed 為 0：
 
 ```bash
 python main.py
 ```
 
-此命令只呼叫尚未實作的入口占位，不會執行實驗。骨架檢查可執行：
+輸出檔名格式為 `<scenario>_s<seed>.csv`，truth 檔名會再加 `_truth`，分別存入 `data/scenarios/measured/` 和 `data/scenarios/truth/`。可用 `--seed 12` 指定其他 seed，或用 `--output-root <路徑>` 指定輸出根目錄。這一步只產生 A 組輸入資料，沒有執行策略或實驗評估。測試可執行：
 
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+A 組原始程式與 README 未修改。A 組驗收測試另以 `python -m unittest sim.tests.test_workpackage_a -v` 執行。
 
 根目錄的 `README.md` 目前說明 A 組情境與資料產生器；本文件專門說明 E 組整合骨架。
