@@ -41,3 +41,23 @@ python -m demo.prototype
 ```
 
 開啟 `data/results/prototype/index.html` 可查看策略比較圖、近遠切換與門檻抖動曲線。`summary.csv` 包含指標數值。圖表使用自訂的策略及鏡片參數，供展示討論。正式實驗尚未執行。計算方式見 [E 組說明](integration/README.md)。
+
+## 成果預覽
+
+以下圖表使用示意參數，供策略比較與展示討論。
+
+### 三種策略的指標比較
+
+![策略指標比較](data/results/prototype/comparison.png)
+
+比較平均絕對離焦、延遲中位數及不必要切換次數。未到達清晰條件的事件數可查閱 [summary.csv](data/results/prototype/summary.csv)。
+
+### 近遠切換時間曲線
+
+![近遠切換曲線](data/results/prototype/near_far.png)
+
+### 門檻抖動時間曲線
+
+![門檻抖動曲線](data/results/prototype/threshold_jitter.png)
+
+完整展示頁位於 [index.html](data/results/prototype/index.html)。圖中的目標、命令與鏡片響應皆為模擬資料。
