@@ -42,7 +42,7 @@ python -m demo.prototype
 
 開啟 `data/results/prototype/index.html` 可查看策略比較圖、近遠切換與門檻抖動曲線。`summary.csv` 包含指標數值。圖表使用自訂的策略及鏡片參數，供展示討論。正式實驗尚未執行。計算方式見 [E 組說明](integration/README.md)。
 
-## 成果預覽
+## 視覺化成果展示
 
 以下圖表使用示意參數，供策略比較與展示討論。
 
