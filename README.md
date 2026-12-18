@@ -1,5 +1,11 @@
 # Biomimetics Group E
 
+## 互動對焦展示
+
+執行 `python -m demo.interactive` 後，使用瀏覽器開啟 [互動展示頁](data/results/interactive/index.html)。可切換四種情境、播放或拖曳時間，並排觀察 A／B／C 的模擬清晰度、焦度與狀態。GitHub 上的 HTML 檔需下載後開啟。
+
+展示使用自訂策略、鏡片參數與插畫，供討論使用。產生頁面需要 A 組的 `sim/` 套件、NumPy 與 Matplotlib。
+
 E 組負責整合情境資料、策略與評估。目前已完成 A→E 情境資料生成、measured 欄位驗證，以及 measured 與 truth 的分開保存。
 
 ## 目前內容
