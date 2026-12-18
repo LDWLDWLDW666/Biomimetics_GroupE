@@ -8,17 +8,13 @@ from sim.generator import generate, make_config
 from sim.scenarios import get_scenario
 
 from integration.adapters import adapt_a_measured
+from config.settings import DEFAULT_RANDOM_SEED, SCENARIO_NAMES, SCENARIO_OUTPUT_ROOT
 
 
-SCENARIO_NAMES = (
-    "near_far",
-    "same_depth_scan",
-    "blink_loss",
-    "threshold_jitter",
-)
-
-
-def run_a_generation(seed: int = 0, output_root: str | Path = "data/scenarios") -> list[tuple[Path, Path]]:
+def run_a_generation(
+    seed: int = DEFAULT_RANDOM_SEED,
+    output_root: str | Path = SCENARIO_OUTPUT_ROOT,
+) -> list[tuple[Path, Path]]:
     """Generate and save four A scenarios into separate measured/truth folders."""
     output_root = Path(output_root)
     measured_dir = output_root / "measured"
@@ -45,10 +41,13 @@ def run_a_generation(seed: int = 0, output_root: str | Path = "data/scenarios") 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Generate A-group data for E-group integration")
-    parser.add_argument("--seed", type=int, default=0, help="fixed random seed (default: 0)")
+    parser.add_argument(
+        "--seed", type=int, default=DEFAULT_RANDOM_SEED,
+        help=f"fixed random seed (default: {DEFAULT_RANDOM_SEED})",
+    )
     parser.add_argument(
         "--output-root",
-        default="data/scenarios",
+        default=str(SCENARIO_OUTPUT_ROOT),
         help="root directory for measured/ and truth/ CSV files",
     )
     args = parser.parse_args(argv)

@@ -10,12 +10,12 @@
 | `integration/strategies.py` | 預留 A（固定焦距）、B（立即對焦）、C（穩定度＋遲滯）策略 | 空殼，尚未實作控制流程 |
 | `evaluation/metrics.py` | 預留五項評估指標 | 僅列出規劃項目，尚未計算 |
 | `evaluation/summary.py` | 預留實驗結果彙整 | 空殼 |
-| `config/settings.py` | 預留實驗參數與隨機種子設定 | 空殼，尚未指定參數值 |
+| `config/settings.py` | A→E 資料生成的固定 seed、情境順序與輸出根目錄 | 已設定 seed 0、四種情境及 `data/scenarios/`；A 組取樣率與其他設定沿用 A 組預設 |
 | `demo/visualization.py` | 預留模糊影像與對焦曲線展示 | 空殼 |
 | `main.py` | A→E 四情境資料生成入口 | 可產生並保存四種情境的 measured/truth CSV；尚不執行策略或評估 |
 | `tests/test_skeleton.py` | 檢查骨架路徑與模組匯入 | 基本結構檢查 |
-| `data/scenarios/measured/` | A 組量測資料，供未來策略／控制模組使用 | 執行入口後產生 CSV |
-| `data/scenarios/truth/` | A 組真值資料，供 evaluation 使用 | 執行入口後產生 CSV；不傳入 adapter 或策略 |
+| `data/scenarios/measured/` | A 組量測資料，供未來策略／控制模組使用 | 目前有四種情境的 seed 0 CSV |
+| `data/scenarios/truth/` | A 組真值資料，供 evaluation 使用 | 目前有四種情境的 seed 0 CSV；不傳入 adapter 或策略 |
 | `data/results/timeseries/` | 預留時間序列結果 | 目前沒有實驗結果 |
 | `data/results/summary/` | 預留彙整結果 | 目前沒有實驗結果 |
 | `data/results/plots/` | 預留圖表 | 目前沒有實驗結果 |
@@ -34,7 +34,7 @@ Ground truth 僅寫入 `data/scenarios/truth/` 供 evaluation 使用，不會傳
 
 ## 實驗規模規劃
 
-未來規劃為 4 種情境 × 3 種策略 × 2 種鏡片模型 × 30 個 random seeds，共 720 組實驗。目前尚未執行這些實驗，也沒有產生實驗數據。
+未來規劃為 4 種情境 × 3 種策略 × 2 種鏡片模型 × 30 個 random seeds，共 720 組實驗。目前只產生了 A 組情境輸入資料（seed 0）；策略與鏡片實驗尚未執行，沒有實驗結果。
 
 ## 執行與檢查
 
@@ -52,4 +52,4 @@ python -m unittest discover -s tests -v
 
 A 組原始程式與 README 未修改。A 組驗收測試另以 `python -m unittest sim.tests.test_workpackage_a -v` 執行。
 
-根目錄的 `README.md` 目前說明 A 組情境與資料產生器；本文件專門說明 E 組整合骨架。
+專案首頁請見根目錄的 `README.md`。

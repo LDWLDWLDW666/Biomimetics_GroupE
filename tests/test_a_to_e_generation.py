@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 
 from integration.adapters import adapt_a_measured
-from main import SCENARIO_NAMES, run_a_generation
+from config.settings import SCENARIO_NAMES
+from main import run_a_generation
 from sim import interface
 
 
