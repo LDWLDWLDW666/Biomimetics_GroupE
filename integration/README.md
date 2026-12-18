@@ -52,4 +52,24 @@ python -m unittest discover -s tests -v
 
 A 組原始程式與 README 未修改。A 組驗收測試另以 `python -m unittest sim.tests.test_workpackage_a -v` 執行。
 
-專案首頁請見根目錄的 `README.md`。
+根目錄的 `README.md` 提供專案入口與示意成果執行方式；本文件說明 E 組整合細節。
+
+## 示意成果展示
+
+安裝 `numpy`、`matplotlib` 後，在專案根目錄執行：
+
+```bash
+python -m pip install numpy matplotlib
+python -m demo.prototype
+```
+
+開啟 `data/results/prototype/index.html`。頁面包含三項指標比較、近遠切換與門檻抖動曲線。`summary.csv` 保存各情境與策略的數值。也可用 `--seed 12 --output-dir <路徑>` 指定輸出。
+
+### 示意參數與計算方式
+
+- A 固定在 MID，B 依當筆有效雙眼視線估計需求並選最近焦度，C 使用時間常數 200 ms 的指數平滑及 ±0.125 D 遲滯。
+- 三段焦度為 0.5、1/0.7、1/0.35 D。鏡片採時間常數 25 ms 的一階響應。無有效雙眼資料時維持上一命令。
+- 平均絕對離焦比較真值與模擬鏡片焦度。延遲取區段改變後首次進入 ±0.25 D 的時間，僅對到達事件取中位數，未到達次數列在 `unreached_events`。無到達事件時延遲為 NaN。
+- 不必要切換計數為同一真值區段內的狀態改變次數。清晰比例以誤差不超過 0.25 D 的樣本比例計算。
+
+這些參數與算法供展示討論，尚未接入 B／C／D 正式模組。延遲未要求持續維持清晰，正式驗收需另行確認。圖表標示模擬，尚未產生模糊影片或完成 720 組正式實驗。

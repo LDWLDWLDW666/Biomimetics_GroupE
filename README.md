@@ -30,3 +30,14 @@ python -m unittest discover -s tests -v
 B、C、D 的介面與參數確認後，再接入策略、鏡片模型和評估。規劃中的 4 種情境 × 3 種策略 × 2 種鏡片模型 × 30 個 seeds 共 720 組實驗尚未執行。現有 CSV 是情境輸入資料，尚無策略實驗結果。
 
 更多模組說明見 [E 組整合架構](integration/README.md)。
+
+## 示意成果展示
+
+在專案根目錄安裝 NumPy、Matplotlib 後，執行下列命令。需要 A 組提供的 `sim/` 套件。
+
+```bash
+python -m pip install numpy matplotlib
+python -m demo.prototype
+```
+
+開啟 `data/results/prototype/index.html` 可查看策略比較圖、近遠切換與門檻抖動曲線。`summary.csv` 包含指標數值。圖表使用自訂的策略及鏡片參數，供展示討論。正式實驗尚未執行。計算方式見 [E 組說明](integration/README.md)。
